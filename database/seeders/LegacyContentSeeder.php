@@ -7,6 +7,7 @@ use App\Models\MediaItem;
 use App\Models\Page;
 use App\Models\Redirect;
 use App\Models\Service;
+use App\Models\Setting;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Str;
 
@@ -24,26 +25,6 @@ class LegacyContentSeeder extends Seeder
         'sahne' => 'Kongre / Sahne',
     ];
 
-    /** Rapordaki öneri: 16 kongre başlığı dört grupta. */
-    private const KONGRE_GROUPS = [
-        'Planlama ve kayıt' => ['Operasyon', 'Personel'],
-        'Teknik prodüksiyon' => ['Ses', 'Projeksiyon', 'Işık', 'Bilgisayar', 'Teknik'],
-        'Saha ve karşılama' => ['Stand', 'Baskı', 'Rehberlik', 'Restaurant'],
-        'Tasarım ve yan etkinlikler' => ['Süsleme', 'Sahne', 'Konser', 'Hediye', 'Workshop'],
-    ];
-
-    private static function kongreGroup(string $title): string
-    {
-        foreach (self::KONGRE_GROUPS as $group => $words) {
-            foreach ($words as $w) {
-                if (str_contains($title, $w)) {
-                    return $group;
-                }
-            }
-        }
-
-        return 'Tasarım ve yan etkinlikler';
-    }
 
     public function run(): void
     {
@@ -51,6 +32,15 @@ class LegacyContentSeeder extends Seeder
         $this->importServices();
         $this->importPagesAndBrands();
         $this->importRedirects();
+
+        // Ana sayfa açılışındaki üç video (eski sitedekiyle aynı).
+        if (! Setting::whereIn('key', ['hero_video_1', 'hero_video_2', 'hero_video_3'])->exists()) {
+            Setting::put([
+                'hero_video_1' => (string) $this->media('videos/stoa.mp4'),
+                'hero_video_2' => (string) $this->media('videos/tr.mp4'),
+                'hero_video_3' => (string) $this->media('videos/kongre-hizmetleri.mp4'),
+            ]);
+        }
     }
 
     private function importMedia(): void
@@ -89,16 +79,17 @@ class LegacyContentSeeder extends Seeder
     private function importServices(): void
     {
         $data = json_decode(file_get_contents(database_path('seeders/data/legacy-services.json')), true);
+        // Eski ana sayfadaki sıra, kart başlıkları, çizgi renkleri ve video başlangıç saniyeleri.
         $meta = [
-            'kongre-hizmetleri' => ['kongre', 'kongre', 'videos/kongre-hizmetleri.mp4', 'Hatay, Gaziantep, Adana ve Mersin’de kongre ve toplantı organizasyonu: planlama, personel, teknik ekipman, sahne, dekorasyon, karşılama ve yan etkinlikler.'],
-            'rehber-ve-tur-hizmetleri' => ['seyahat', 'tur', 'videos/tur-hizmetleri.mp4', 'Yurtiçi kültür turları, yurtdışı turlar, bölgesel ve kişiye özel turlar, rehberlik ve seyahat sigortası.'],
-            'otel-hizmetleri' => ['seyahat', 'otel', 'videos/otel-hizmetleri.mp4', 'Yurtiçi tatil ve şehir otelleri, yurtdışı otel, balayı ve Kıbrıs otel rezervasyonu.'],
-            'ucak-bileti-hizmetleri' => ['seyahat', 'ucus', 'videos/ucak.mp4', 'IATA acente STOA Travel ile yurtiçi ve yurtdışı uçak bileti.'],
-            'vize-hizmetleri' => ['seyahat', 'vize', 'videos/vize-hizmetleri.mp4', 'Ticari, turistik, aile ziyareti ve öğrenci vizesi başvuru desteği.'],
-            'transfer-hizmetleri' => ['transfer', 'transfer', 'videos/transfer-hizmetleri.mp4', 'D2 belgeli otobüs, midibüs, VIP ve binek araçlarla grup transferi ve araç tahsisi.'],
+            'kongre-hizmetleri' => ["kongre\nhizmetleri", '#872828', 'videos/kongre-hizmetleri.mp4', null],
+            'rehber-ve-tur-hizmetleri' => ["rehber ve\ntur hizmetleri", '#E7C95F', 'videos/tur-hizmetleri.mp4', 4.4],
+            'otel-hizmetleri' => ["otel\nhizmetleri", '#5678D0', 'videos/otel-hizmetleri.mp4', 1.0],
+            'vize-hizmetleri' => ["vize\nhizmetleri", '#FF9E45', 'videos/vize-hizmetleri.mp4', null],
+            'ucak-bileti-hizmetleri' => ["uçak bileti\nhizmetleri", '#E75F5F', 'videos/ucak.mp4', 5.0],
+            'transfer-hizmetleri' => ["transfer\nhizmetleri", '#80BE43', 'videos/transfer-hizmetleri.mp4', null],
         ];
         $sort = 0;
-        foreach ($meta as $slug => [$group, $quote, $video, $excerpt]) {
+        foreach ($meta as $slug => [$cardTitle, $color, $video, $start]) {
             $page = $data[$slug];
             $sections = [];
             foreach ($page['sections'] as $i => $s) {
@@ -107,43 +98,24 @@ class LegacyContentSeeder extends Seeder
                     $title = 'Hatay Binek Tahsis ve Transfer Hizmetleri'; // eski sitede başlık yanlış kopyalanmıştı
                 }
                 $sections[] = [
-                    'group' => $slug === 'kongre-hizmetleri' ? self::kongreGroup($title) : null,
                     'title' => $title,
                     'body' => $s['body'],
                     'media_ids' => array_values(array_unique(array_filter(array_map(fn ($p) => $this->media($p), $s['images'])))),
                 ];
             }
-            if ($slug === 'kongre-hizmetleri') {
-                $order = array_flip(array_keys(self::KONGRE_GROUPS));
-                usort($sections, fn ($a, $b) => $order[$a['group']] <=> $order[$b['group']]);
-            }
-            $firstImage = collect($sections)->pluck('media_ids')->flatten()->first();
             Service::updateOrCreate(['slug' => $slug], [
                 'title' => $page['title'],
                 'subtitle' => $page['subtitle'],
-                'menu_group' => $group,
-                'excerpt' => $excerpt,
+                'card_title' => $cardTitle,
+                'color' => $color,
                 'sections' => $sections,
                 'video_media_id' => $this->media($video),
-                'cover_media_id' => $firstImage,
-                'quote_type' => $quote,
+                'video_start' => $start,
                 'meta_title' => $page['title'].' | STOA Travel & Organizasyon',
-                'meta_description' => $excerpt,
                 'sort' => $sort += 10,
                 'is_published' => true,
             ]);
         }
-
-        Service::updateOrCreate(['slug' => 'arac-kiralama'], [
-            'title' => 'Araç Kiralama',
-            'subtitle' => 'Şoförsüz araç kiralama',
-            'menu_group' => 'transfer',
-            'excerpt' => 'Şoförsüz araç kiralama talepleriniz için bize ulaşın. Şoförlü araç ve grup taşımacılığı için Transfer Hizmetleri sayfasına bakın.',
-            'sections' => [['title' => 'Şoförsüz Araç Kiralama', 'body' => '<p>İçerik panelden girilecek: araç sınıfları, teslim noktaları ve koşullar.</p>', 'media_ids' => []]],
-            'quote_type' => 'kiralama',
-            'sort' => 70,
-            'is_published' => false,
-        ]);
     }
 
     private function importPagesAndBrands(): void
@@ -157,8 +129,8 @@ class LegacyContentSeeder extends Seeder
             'meta_description' => 'STOA Travel & Organizasyon hakkında: Gaziantep merkezli A grubu seyahat acentesi ve IATA acente.',
         ]);
         Page::updateOrCreate(['slug' => 'grup-sirketleri'], [
-            'title' => 'Markalarımız',
-            'subtitle' => 'STOA çatısı altındaki online hizmetler',
+            'title' => 'Grup Şirketlerimiz',
+            'subtitle' => 'Online hizmetlerimiz',
             'content' => [],
             'meta_description' => 'STOA Travel markaları: Turunual, Otelinial, Hatay Vize, VisitHTY ve şehir transfer siteleri.',
         ]);
@@ -169,17 +141,17 @@ class LegacyContentSeeder extends Seeder
             'meta_description' => 'STOA Travel & Organizasyon iletişim: Sanko Park AVM, Şehitkamil/Gaziantep. Telefon +90 530 997 72 77, info@stoatravel.com.',
         ]);
 
-        // Rapor: 503 veren markalar doğrulanana kadar gizli.
+        // Eski sitedeki "Online Hizmetlerimiz" kartları (renkler eski tasarımdan) ve GoTransferTR.
         $brands = [
-            ['Turunual', 'https://turunual.com/', 'Yurtiçi ve yurtdışı turlar', 'images/turunual.svg', false],
-            ['Otelinial', 'https://otelinial.com/', 'Yurtiçi ve yurtdışı oteller', 'images/otelinial logo.svg', false],
-            ['Hatay Vize', 'https://hatayvize.com/', 'Vize işlemleri', 'images/hatayvize.webp', false],
-            ['VisitHTY', 'https://visithty.com/', 'Hatay transfer', 'images/visithty.webp', true],
-            ['GoTransferTR', 'https://gotransfertr.com/', 'Havalimanı transferi', null, true],
+            ['turunual.com', 'https://turunual.com', 'Yurtiçi ve Yurtdışı Turlar', 'images/turunual.svg', '#FD8253', true],
+            ['otelinial.com', 'https://otelinial.com', 'Yurtiçi ve Yurtdışı Oteller', 'images/otelinial logo.svg', '#31B29C', true],
+            ['hatayvize.com', 'https://hatayvize.com', 'Vize İşlemleri', 'images/hatayvize.webp', '#C11A1A', true],
+            ['visithty.com', 'https://visithty.com', 'Transfer', 'images/visithty.webp', '#48C2C8', true],
+            ['gotransfertr.com', 'https://gotransfertr.com', 'Havalimanı Transferi', null, '#872828', true],
         ];
-        foreach ($brands as $i => [$name, $url, $desc, $logo, $visible]) {
+        foreach ($brands as $i => [$name, $url, $desc, $logo, $color, $visible]) {
             Brand::updateOrCreate(['name' => $name], [
-                'url' => $url, 'description' => $desc, 'logo_media_id' => $logo ? $this->media($logo) : null,
+                'url' => $url, 'description' => $desc, 'color' => $color, 'logo_media_id' => $logo ? $this->media($logo) : null,
                 'sort' => ($i + 1) * 10, 'is_visible' => $visible,
             ]);
         }

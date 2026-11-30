@@ -20,11 +20,9 @@ class PageForm
             Section::make('Sayfa')->columns(2)->schema([
                 TextInput::make('title')->label('Başlık')->required(),
                 TextInput::make('slug')->label('Adres (URL)')->prefix('stoatravel.com/')->required()->unique(ignoreRecord: true),
-                TextInput::make('subtitle')->label('Alt başlık')->columnSpanFull(),
-                MediaField::make('cover_media_id', 'Kapak görseli', 'image'),
                 Toggle::make('is_published')->label('Yayında')->default(true),
             ]),
-            Section::make('İçerik bloğu')->description('Metin, galeri, video ve buton bloklarını istediğiniz sırada ekleyin.')->schema([
+            Section::make('İçerik bloğu')->description('Metin ve galeri bloklarını istediğiniz sırada ekleyin. İletişim ve Grup Şirketlerimiz sayfalarının bilgileri Site ayarları ve Diğer sitelerimiz menülerinden gelir; buraya eklenen metin onların üstünde görünür.')->schema([
                 Builder::make('content')->hiddenLabel()->blocks([
                     Block::make('text')->label('Metin')->icon('heroicon-o-bars-3-bottom-left')->schema([
                         RichEditor::make('body')->hiddenLabel()->toolbarButtons(['bold', 'italic', 'link', 'h2', 'h3', 'bulletList', 'orderedList', 'blockquote', 'undo', 'redo']),
@@ -33,14 +31,6 @@ class PageForm
                         TextInput::make('title')->label('Başlık'),
                         MediaField::make('media_ids', 'Görseller', 'image', true),
                     ]),
-                    Block::make('video')->label('Video')->icon('heroicon-o-play')->schema([
-                        MediaField::make('media_id', 'Video', 'video'),
-                        TextInput::make('caption')->label('Açıklama'),
-                    ]),
-                    Block::make('button')->label('Buton')->icon('heroicon-o-cursor-arrow-rays')->schema([
-                        TextInput::make('label')->label('Yazı')->required(),
-                        TextInput::make('url')->label('Bağlantı')->required(),
-                    ])->columns(2),
                 ])->collapsible()->reorderableWithButtons()->addActionLabel('Blok ekle'),
             ]),
             Section::make('SEO')->collapsed()->schema([

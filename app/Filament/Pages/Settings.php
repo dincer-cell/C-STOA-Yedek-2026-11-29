@@ -43,31 +43,31 @@ class Settings extends Page
     public function form(Schema $schema): Schema
     {
         return $schema->statePath('data')->components([
+            Section::make('Ana sayfa açılışı')->schema([
+                Textarea::make('hero_title')->label('Büyük başlık')->rows(3)->helperText('Her satır sitede ayrı satırda görünür.'),
+                Textarea::make('hero_text')->label('Tanıtım metni')->rows(5),
+                MediaField::make('hero_video_1', 'Sağdaki 1. video', 'video'),
+                MediaField::make('hero_video_2', 'Sağdaki 2. video', 'video'),
+                MediaField::make('hero_video_3', 'Sağdaki 3. video', 'video'),
+            ]),
             Section::make('İletişim')->columns(2)->schema([
                 TextInput::make('company_name')->label('Şirket unvanı')->columnSpanFull(),
                 TextInput::make('phone')->label('Telefon'),
-                TextInput::make('whatsapp')->label('WhatsApp (yalnız teyitli hat, ör. 905xxxxxxxxx)'),
                 TextInput::make('email')->label('E-posta')->email(),
-                TextInput::make('quote_email')->label('Teklif bildirimlerinin gideceği e-posta')->email(),
-                Textarea::make('address')->label('Adres')->rows(3)->columnSpanFull(),
+                Textarea::make('address')->label('Adres')->rows(4)->columnSpanFull()->helperText('Her satır sitede ayrı satırda görünür.'),
                 TextInput::make('maps_embed')->label('Google Haritalar gömme adresi')->columnSpanFull(),
             ]),
-            Section::make('Ana sayfa açılışı')->schema([
-                TextInput::make('hero_title')->label('Başlık'),
-                Textarea::make('hero_text')->label('Metin')->rows(2),
-                MediaField::make('hero_media_id', 'Açılış görseli veya videosu'),
-            ]),
-            Section::make('Sosyal medya ve belgeler')->columns(2)->schema([
+            Section::make('Alt bilgi ve sosyal medya')->columns(2)->schema([
+                Textarea::make('footer_text')->label('Logonun altındaki yazı')->rows(2)->columnSpanFull(),
+                TextInput::make('copyright')->label('Telif satırı')->helperText('{yil} yazan yere içinde bulunulan yıl gelir.')->columnSpanFull(),
                 TextInput::make('instagram')->label('Instagram')->url(),
                 TextInput::make('facebook')->label('Facebook')->url(),
-                TextInput::make('tursab_no')->label('TÜRSAB belge no'),
-                TextInput::make('tursab_url')->label('TÜRSAB doğrulama adresi')->url(),
+                TextInput::make('tursab_url')->label('TÜRSAB doğrulama adresi')->url()->columnSpanFull(),
             ]),
-            Section::make('SEO, ölçüm ve KVKK')->columns(2)->schema([
+            Section::make('SEO ve ölçüm')->columns(2)->collapsed()->schema([
                 Textarea::make('default_meta_description')->label('Varsayılan açıklama')->rows(2)->columnSpanFull(),
                 TextInput::make('gtm_id')->label('Google Tag Manager'),
                 TextInput::make('ga_id')->label('Google Analytics'),
-                Textarea::make('kvkk_text')->label('Form altındaki KVKK aydınlatma metni')->rows(3)->columnSpanFull(),
             ]),
         ]);
     }

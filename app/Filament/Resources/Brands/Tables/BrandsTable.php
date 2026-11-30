@@ -15,7 +15,8 @@ class BrandsTable
             ->defaultSort('sort')
             ->reorderable('sort')
             ->columns([
-                TextColumn::make('name')->label('Marka')->searchable(),
+                TextColumn::make('sort')->label('Sıra')->sortable(),
+                TextColumn::make('name')->label('Site')->searchable(),
                 TextColumn::make('url')->label('Adres')->url(fn ($record) => $record->url, true),
                 TextColumn::make('description')->label('Açıklama'),
                 ToggleColumn::make('is_visible')->label('Sitede'),

@@ -24,9 +24,9 @@ class BrandResource extends Resource
 
     protected static ?int $navigationSort = 50;
 
-    protected static ?string $modelLabel = 'Marka';
+    protected static ?string $modelLabel = 'Site bağlantısı';
 
-    protected static ?string $pluralModelLabel = 'Markalarımız';
+    protected static ?string $pluralModelLabel = 'Diğer sitelerimiz';
 
     protected static ?string $recordTitleAttribute = 'name';
 

@@ -10,15 +10,9 @@ class Service extends Model
 {
     use HasCover;
 
-    public const GROUPS = [
-        'kongre' => 'Kongre ve Organizasyon',
-        'seyahat' => 'Seyahat ve Tatil',
-        'transfer' => 'Transfer ve Araç',
-    ];
-
     protected $guarded = [];
 
-    protected $casts = ['sections' => 'array', 'is_published' => 'bool'];
+    protected $casts = ['sections' => 'array', 'is_published' => 'bool', 'video_start' => 'float'];
 
     public function video(): BelongsTo
     {

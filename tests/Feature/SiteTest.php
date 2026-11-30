@@ -2,8 +2,9 @@
 
 namespace Tests\Feature;
 
-use App\Models\QuoteRequest;
-use App\Models\Tour;
+use App\Models\Brand;
+use App\Models\Service;
+use App\Models\Setting;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -33,45 +34,48 @@ class SiteTest extends TestCase
         $this->get('/olmayan-sayfa')->assertNotFound();
     }
 
-    public function test_kongre_page_shows_all_sections_and_legacy_images(): void
+    public function test_kongre_page_keeps_original_tabs_order_and_images(): void
     {
         $this->get('/kongre-hizmetleri')
-            ->assertSee('Teknik prodüksiyon')
-            ->assertSee('Workshop ve Aktiviteler Hazırlanması')
+            ->assertSeeInOrder(['Operasyon Hazırlıkları &amp; Proje Destek', 'Part-time Personel Temini', 'Ses Sistemleri', 'Workshop ve Aktiviteler Hazırlanması'], false)
+            ->assertSee('btn-custom-1 active', false)
+            ->assertSee('data-lightbox="bolum-0"', false)
             ->assertSee('stoa-resource.s3.eu-central-1.amazonaws.com/images/content/kongre-hizmetleri/sahne/1.jpeg', false);
     }
 
-    public function test_quote_form_is_stored(): void
+    public function test_home_uses_original_design_and_panel_content(): void
     {
-        $this->from('/kongre-hizmetleri')->post('/teklif', [
-            'type' => 'kongre', 'name' => 'Test Kişi', 'phone' => '0530 000 00 00',
-            'details' => ['sehir' => 'Hatay', 'kisi_sayisi' => '250', 'bilinmeyen' => 'x'], 'kvkk' => '1',
-        ])->assertRedirect('/kongre-hizmetleri');
+        Setting::put(['hero_title' => "stoa\npanelden başlık"]);
+        Service::where('slug', 'vize-hizmetleri')->update(['card_title' => "vize\nişlemleri"]);
 
-        $q = QuoteRequest::sole();
-        $this->assertSame('kongre', $q->type);
-        $this->assertSame(['Şehir' => 'Hatay', 'Kişi sayısı' => '250'], $q->details);
+        $this->get('/')
+            ->assertSee('assets/css/main.css', false)
+            ->assertSee('panelden başlık')
+            ->assertSee('vize<br />', false)
+            ->assertSee('videos/tur-hizmetleri.mp4#t=4.4', false)
+            ->assertSeeInOrder(['kongre', 'rehber ve', 'otel', 'vize', 'uçak bileti', 'transfer']);
     }
 
-    public function test_quote_form_requires_contact_and_consent(): void
+    public function test_other_sites_come_from_panel_and_hidden_ones_disappear(): void
     {
-        $this->post('/teklif', ['type' => 'tur', 'name' => 'A'])->assertSessionHasErrors(['phone', 'email', 'kvkk']);
-        $this->assertSame(0, QuoteRequest::count());
+        $this->get('/grup-sirketleri')
+            ->assertSee('https://turunual.com', false)
+            ->assertSee('https://gotransfertr.com', false);
+
+        Brand::where('name', 'gotransfertr.com')->update(['is_visible' => false]);
+        Brand::create(['name' => 'yenisite.com', 'url' => 'https://yenisite.com', 'is_visible' => true, 'sort' => 99]);
+
+        $this->get('/grup-sirketleri')
+            ->assertDontSee('https://gotransfertr.com', false)
+            ->assertSee('https://yenisite.com', false);
+        $this->get('/')->assertSee('yenisite.com'); // ana sayfa ve alt bilgi
     }
 
-    public function test_honeypot_drops_bots(): void
+    public function test_unpublished_service_is_hidden(): void
     {
-        $this->post('/teklif', ['name' => 'Bot', 'phone' => '1', 'kvkk' => '1', 'website' => 'spam'])->assertRedirect();
-        $this->assertSame(0, QuoteRequest::count());
-    }
-
-    public function test_tours_are_hidden_until_published(): void
-    {
-        $tour = Tour::create(['slug' => 'kapadokya', 'title' => 'Kapadokya Turu']);
-        $this->get('/rehber-ve-tur-hizmetleri/kapadokya')->assertNotFound();
-        $tour->update(['is_published' => true]);
-        $this->get('/rehber-ve-tur-hizmetleri/kapadokya')->assertOk()->assertSee('Kapadokya Turu');
-        $this->get('/sitemap.xml')->assertOk()->assertSee('/rehber-ve-tur-hizmetleri/kapadokya');
+        Service::where('slug', 'otel-hizmetleri')->update(['is_published' => false]);
+        $this->get('/otel-hizmetleri')->assertNotFound();
+        $this->get('/')->assertDontSee('/otel-hizmetleri"', false);
     }
 
     public function test_panel_requires_login(): void

@@ -34,7 +34,7 @@ Operasyon uygulaması (`subdomains` klasörü ve `stoaarch` veritabanı) bu işl
 - `APP_URL=https://yeni.stoatravel.com` (yayında `https://stoatravel.com`)
 - `SITE_PREVIEW=true` ve `SITE_NOINDEX=true` (önizleme), yayında ikisi `false`
 - `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`: 1. adımda açtığınız veritabanı
-- `MAIL_PASSWORD`: info@stoatravel.com e-posta şifresi (teklif bildirimleri için)
+- `MAIL_PASSWORD`: boş bırakılabilir (site e-posta göndermiyor; panelde şifre sıfırlama için gerekirse doldurun)
 - `ADMIN_PASSWORD`: panel için güçlü bir şifre
 - `INSTALL_TOKEN`: yalnız sizin bildiğiniz rastgele bir kelime
 - `UPLOADS_DIR=../subdomains/yeni/httpdocs/uploads` (yayında `../httpdocs/uploads`)

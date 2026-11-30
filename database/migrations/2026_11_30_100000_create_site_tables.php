@@ -41,13 +41,13 @@ return new class extends Migration
             $table->id();
             $table->string('slug')->unique();
             $table->string('title');
-            $table->string('menu_group', 20)->default('seyahat'); // kongre, seyahat, transfer
             $table->string('subtitle')->nullable();
-            $table->text('excerpt')->nullable();
+            $table->string('card_title')->nullable(); // ana sayfa kartı, satır başı için \n
+            $table->string('color', 7)->nullable(); // başlık çizgisi rengi
             $table->json('sections')->nullable(); // [{title, body, media_ids[]}]
             $table->foreignId('cover_media_id')->nullable()->constrained('media_items')->nullOnDelete();
             $table->foreignId('video_media_id')->nullable()->constrained('media_items')->nullOnDelete();
-            $table->string('quote_type', 20)->nullable(); // hangi teklif formu
+            $table->decimal('video_start', 5, 1)->nullable(); // kart videosunun başlangıç saniyesi
             $table->string('meta_title')->nullable();
             $table->string('meta_description', 320)->nullable();
             $table->unsignedInteger('sort')->default(0);
@@ -55,73 +55,20 @@ return new class extends Migration
             $table->timestamps();
         });
 
-        Schema::create('tours', function (Blueprint $table) {
-            $table->id();
-            $table->string('slug')->unique();
-            $table->string('title');
-            $table->string('region')->nullable();
-            $table->string('duration')->nullable();
-            $table->string('dates')->nullable();
-            $table->decimal('price', 10, 2)->nullable();
-            $table->string('currency', 3)->default('TRY');
-            $table->string('price_note')->nullable();
-            $table->text('summary')->nullable();
-            $table->json('program')->nullable(); // [{day, title, body}]
-            $table->text('includes')->nullable();
-            $table->text('excludes')->nullable();
-            $table->foreignId('cover_media_id')->nullable()->constrained('media_items')->nullOnDelete();
-            $table->json('gallery')->nullable(); // media id listesi
-            $table->string('meta_description', 320)->nullable();
-            $table->unsignedInteger('sort')->default(0);
-            $table->boolean('is_featured')->default(false);
-            $table->boolean('is_published')->default(false);
-            $table->timestamps();
-        });
 
-        Schema::create('projects', function (Blueprint $table) {
-            $table->id();
-            $table->string('title');
-            $table->string('city')->nullable();
-            $table->unsignedSmallInteger('year')->nullable();
-            $table->string('role')->nullable(); // STOA'nın gerçek rolü
-            $table->text('description')->nullable();
-            $table->unsignedInteger('attendees')->nullable();
-            $table->boolean('attendees_verified')->default(false);
-            $table->foreignId('cover_media_id')->nullable()->constrained('media_items')->nullOnDelete();
-            $table->json('gallery')->nullable();
-            $table->boolean('permission_granted')->default(false);
-            $table->unsignedInteger('sort')->default(0);
-            $table->boolean('is_published')->default(false);
-            $table->timestamps();
-        });
 
         Schema::create('brands', function (Blueprint $table) {
             $table->id();
             $table->string('name');
             $table->string('url')->nullable();
             $table->string('description')->nullable();
+            $table->string('color', 7)->nullable(); // kart yazı/gölge rengi
             $table->foreignId('logo_media_id')->nullable()->constrained('media_items')->nullOnDelete();
             $table->unsignedInteger('sort')->default(0);
             $table->boolean('is_visible')->default(true);
             $table->timestamps();
         });
 
-        Schema::create('quote_requests', function (Blueprint $table) {
-            $table->id();
-            $table->string('type', 20); // kongre, tur, otel, ucus, transfer, vize, genel
-            $table->string('name');
-            $table->string('email')->nullable();
-            $table->string('phone')->nullable();
-            $table->string('company')->nullable();
-            $table->json('details')->nullable();
-            $table->text('message')->nullable();
-            $table->string('status', 20)->default('yeni'); // yeni, arandi, teklif, kapandi
-            $table->text('internal_note')->nullable();
-            $table->boolean('kvkk_consent')->default(false);
-            $table->string('source_url')->nullable();
-            $table->string('ip', 45)->nullable();
-            $table->timestamps();
-        });
 
         Schema::create('redirects', function (Blueprint $table) {
             $table->id();
@@ -147,7 +94,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('users', fn (Blueprint $table) => $table->dropColumn('role'));
-        foreach (['settings', 'redirects', 'quote_requests', 'brands', 'projects', 'tours', 'services', 'pages', 'media_items'] as $t) {
+        foreach (['settings', 'redirects', 'brands', 'services', 'pages', 'media_items'] as $t) {
             Schema::dropIfExists($t);
         }
     }
