@@ -47,9 +47,26 @@ class ServiceForm
                         ->helperText('Video durağanken görünen kare. Boş bırakılırsa ilk kare.'),
                 ]),
                 Tab::make('SEO')->schema([
-                    TextInput::make('meta_title')->label('Sayfa başlığı (title)')->maxLength(70),
-                    Textarea::make('meta_description')->label('Açıklama (description)')->maxLength(160)->rows(3),
+                    TextInput::make('meta_title')->label('Sayfa başlığı (title)')->maxLength(90),
+                    Textarea::make('meta_description')->label('Açıklama (description)')->maxLength(180)->rows(3),
                 ]),
+                Tab::make('English')->schema([
+                    TextInput::make('en.title')->label('Title')->maxLength(120)->helperText('Boş bırakılan İngilizce alanlarda Türkçesi gösterilir.'),
+                    TextInput::make('en.slug')->label('English URL')->prefix('stoatravel.com/en/')->regex('/^[a-z0-9-]+$/')
+                        ->helperText('Küçük harf, rakam ve tire. Boş bırakılırsa Türkçe adres kullanılır.'),
+                    TextInput::make('en.subtitle')->label('Text above the side menu'),
+                    Textarea::make('en.card_title')->label('Home page card title')->rows(2),
+                    TextInput::make('en.meta_title')->label('SEO title')->maxLength(90),
+                    Textarea::make('en.meta_description')->label('SEO description')->maxLength(180)->rows(3),
+                    Repeater::make('en.sections')->label('Sections (in the same order as the Turkish sections; images come from the Turkish section)')
+                        ->schema([
+                            TextInput::make('title')->label('Section title'),
+                            RichEditor::make('body')->label('Text')->toolbarButtons(['bold', 'italic', 'link', 'h3', 'bulletList', 'orderedList', 'undo', 'redo']),
+                        ])
+                        ->collapsible()->collapsed()->reorderableWithButtons()
+                        ->itemLabel(fn (array $state) => $state['title'] ?? 'Section')
+                        ->addActionLabel('Add section')->columnSpanFull(),
+                ])->columns(2),
             ])->persistTabInQueryString(),
         ]);
     }

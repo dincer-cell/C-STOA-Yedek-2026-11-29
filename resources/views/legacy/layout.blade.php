@@ -1,37 +1,63 @@
 @php
-    $s = \App\Models\Setting::all_();
+    use App\Models\Setting;
+    use Illuminate\Support\Str;
+    $s = Setting::all_();
+    $isEn = app()->getLocale() === 'en';
+    $site = $isEn ? 'STOA Travel & Organization' : 'STOA Travel & Organizasyon';
     $media = rtrim(config('site.legacy_media_base'), '/');
-    $metaTitle = trim($__env->yieldContent('title')) ?: 'STOA Travel & Organizasyon';
-    $metaDesc = trim($__env->yieldContent('description')) ?: $s['default_meta_description'];
-    $canonical = 'https://'.config('site.canonical_host').(request()->path() === '/' ? '/' : '/'.request()->path());
+    $clean = fn ($t) => trim(preg_replace('/\s+/u', ' ', strip_tags(preg_replace('/<[^>]+>/', ' ', html_entity_decode((string) $t, ENT_QUOTES | ENT_HTML5, 'UTF-8')))));
+    $metaTitle = $clean($__env->yieldContent('title')) ?: $site;
+    $metaDesc = Str::limit($clean($__env->yieldContent('description')) ?: $clean(Setting::t('default_meta_description')), 158, '…');
+    $origin = 'https://'.config('site.canonical_host');
+    $canonical = $origin.(request()->path() === '/' ? '/' : '/'.request()->path());
+    $alternates = collect($alternates ?? [])->map(fn ($u) => $origin.(parse_url($u, PHP_URL_PATH) ?: '/'));
     $noindex = config('site.noindex') || config('site.preview');
     $tracking = app()->isProduction() && ! config('site.preview');
     $brands = \App\Models\Brand::where('is_visible', true)->orderBy('sort')->get();
-    $footerServices = \App\Models\Service::published()->get(['slug', 'title']);
+    $footerServices = \App\Models\Service::published()->get();
+    $pages = \App\Models\Page::where('is_published', true)->get()->keyBy('slug');
     $v = fn ($f) => asset($f).'?v='.@filemtime(public_path($f));
-    $menu = [
-        ['hakkimizda', 'Hakkımızda'],
-        ['/#hizmetlerimiz', 'Hizmetlerimiz'],
-        ['grup-sirketleri', 'Grup Şirketlerimiz'],
-        ['iletisim', 'İletişim'],
-    ];
+    $home = $isEn ? url('en') : url('/');
+    $menu = collect([
+        ['hakkimizda', null],
+        [null, __('Hizmetlerimiz')],
+        ['grup-sirketleri', null],
+        ['iletisim', null],
+    ])->map(fn ($m) => $m[0]
+        ? (isset($pages[$m[0]]) ? [$pages[$m[0]]->localUrl(), $pages[$m[0]]->loc('title')] : null)
+        : [$home.'#hizmetlerimiz', $m[1]])->filter();
+    $other = $isEn ? 'tr' : 'en';
+    $switchUrl = $alternates[$other] ?? ($isEn ? url('/') : url('en'));
+    $ogImage = trim($__env->yieldContent('og_image')) ?: $media.'/images/content/kongre-hizmetleri/sahne/1.jpeg';
+    $addr = preg_split('/\R/', trim($s['address']));
 @endphp
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="{{ $isEn ? 'en' : 'tr' }}">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{{ $metaTitle }}</title>
-    <meta name="description" content="{{ \Illuminate\Support\Str::limit(strip_tags($metaDesc), 300) }}" />
-    <meta name="author" content="STOA Travel & Organizasyon" />
-    <meta name="robots" content="{{ $noindex ? 'noindex, nofollow' : 'index, follow' }}" />
+    <meta name="description" content="{{ $metaDesc }}" />
+    <meta name="author" content="{{ $site }}" />
+    <meta name="robots" content="{{ $noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large' }}" />
     <link rel="canonical" href="{{ $canonical }}" />
+    @foreach ($alternates as $lang => $href)
+    <link rel="alternate" hreflang="{{ $lang }}" href="{{ $href }}" />
+    @endforeach
+    @if ($alternates->isNotEmpty())
+    <link rel="alternate" hreflang="x-default" href="{{ $alternates['tr'] ?? $canonical }}" />
+    @endif
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="{{ $site }}" />
     <meta property="og:title" content="{{ $metaTitle }}" />
-    <meta property="og:description" content="{{ \Illuminate\Support\Str::limit(strip_tags($metaDesc), 200) }}" />
+    <meta property="og:description" content="{{ $metaDesc }}" />
     <meta property="og:url" content="{{ $canonical }}" />
-    <meta property="og:image" content="{{ $media }}/images/stoa-logo.svg" />
-    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:image" content="{{ $ogImage }}" />
+    <meta property="og:locale" content="{{ $isEn ? 'en_GB' : 'tr_TR' }}" />
+    <meta property="og:locale:alternate" content="{{ $isEn ? 'tr_TR' : 'en_GB' }}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://stoa-resource.s3.eu-central-1.amazonaws.com" crossorigin />
+    <link rel="preload" href="{{ asset('assets/fonts/Inter-ExtraBold.woff2') }}" as="font" type="font/woff2" crossorigin />
 
     @if ($tracking && $s['gtm_id'])
     <!-- Google Tag Manager -->
@@ -54,21 +80,26 @@
     <meta name="msapplication-TileImage" content="{{ $media }}/images/favicon/ms-icon-144x144.png" />
     <meta name="theme-color" content="#ffffff" />
 
-    <link rel="stylesheet" href="{{ asset('assets/vendor/bootstrap.min.css') }}" />
-    <link rel="stylesheet" href="{{ asset('assets/vendor/line-awesome/css/line-awesome.min.css') }}" />
-    <link rel="stylesheet" href="{{ asset('assets/vendor/animate.min.css') }}" />
+    <link rel="stylesheet" href="{{ $v('assets/vendor/bootstrap.min.css') }}" />
+    <link rel="stylesheet" href="{{ $v('assets/vendor/line-awesome/css/line-awesome.min.css') }}" />
+    <link rel="stylesheet" href="{{ $v('assets/vendor/animate.min.css') }}" />
     <link rel="stylesheet" href="{{ $v('assets/css/main.css') }}" />
     <link rel="stylesheet" href="{{ $v('assets/css/hamburger.css') }}" />
-    <link rel="stylesheet" href="{{ asset('assets/css/lightbox.min.css') }}" />
+    <link rel="stylesheet" href="{{ $v('assets/css/lightbox.min.css') }}" />
     <link rel="stylesheet" href="{{ $v('assets/css/panel-ekleri.css') }}" />
 
     <script type="application/ld+json">{!! json_encode([
-        '@context' => 'https://schema.org', '@type' => 'TravelAgency',
-        'name' => 'STOA Travel & Organizasyon', 'legalName' => $s['company_name'],
-        'url' => 'https://'.config('site.canonical_host').'/', 'telephone' => $s['phone'], 'email' => $s['email'],
-        'logo' => $media.'/images/stoa-logo.svg',
+        '@context' => 'https://schema.org', '@type' => 'TravelAgency', '@id' => $origin.'/#organization',
+        'name' => 'STOA Travel & Organizasyon', 'alternateName' => 'STOA Travel & Organization', 'legalName' => $s['company_name'],
+        'url' => $origin.'/', 'telephone' => $s['phone'], 'email' => $s['email'],
+        'logo' => asset('assets/images/stoa-logo.svg'), 'image' => $ogImage,
+        'address' => ['@type' => 'PostalAddress', 'streetAddress' => trim(implode(' ', array_slice($addr, 0, -1)), ' ,'),
+            'postalCode' => '27060', 'addressLocality' => 'Şehitkamil', 'addressRegion' => 'Gaziantep', 'addressCountry' => 'TR'],
+        'areaServed' => ['Hatay', 'Gaziantep', 'Adana', 'Mersin', 'Kuzey Kıbrıs'],
         'sameAs' => array_values(array_filter([$s['instagram'], $s['facebook']])),
+        'subOrganization' => $brands->map(fn ($b) => ['@type' => 'Organization', 'name' => $b->name, 'url' => $b->url])->values()->all(),
     ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}</script>
+    @yield('jsonld')
 
     @if ($tracking && $s['ga_id'])
     <!-- Global site tag (gtag.js) - Google Analytics -->
@@ -90,12 +121,13 @@
 
     <section class="top-header">
       <div class="navigation-sec">
-        <a href="{{ url('/') }}" aria-label="STOA Travel & Organizasyon ana sayfa">
+        <a href="{{ $home }}" aria-label="{{ __('STOA Travel ana sayfa') }}">
           <div class="logo">
-            <img src="{{ $media }}/images/stoa-logo.svg" alt="STOA Travel & Organizasyon" />
+            <img src="{{ asset('assets/images/stoa-logo.svg') }}" alt="{{ $site }}" width="160" height="105" />
           </div>
         </a>
-        <button class="hamburger" type="button" aria-label="Menü" aria-expanded="false" aria-controls="site-menu">
+        <a class="lang-switch" href="{{ $switchUrl }}" hreflang="{{ $other }}" lang="{{ $other }}" title="{{ $isEn ? 'Türkçe' : 'English' }}">{{ strtoupper($other) }}</a>
+        <button class="hamburger" type="button" aria-label="{{ __('Menü') }}" aria-expanded="false" aria-controls="site-menu">
           <div class="hamburger--container">
             <div class="hamburger--bars"></div>
           </div>
@@ -110,7 +142,7 @@
                 @foreach ($menu as [$href, $label])
                   @php $words = explode(' ', $label); @endphp
                   <li class="fsmenu--list-element">
-                    <a href="{{ str_starts_with($href, '/') ? url($href) : url($href) }}">
+                    <a href="{{ $href }}">
                       <span>{{ $label }}</span>
                     </a>
                     <div class="fsmenu--scrolling-text" aria-hidden="true">
@@ -133,24 +165,24 @@
       <div class="container py-5">
         <div class="row">
           <div class="col-lg-3 mb-3 text-center">
-            <a class="d-inline-flex align-items-center mb-2 link-dark text-decoration-none footer-logo" href="{{ url('/') }}" aria-label="STOA Travel">
-              <img src="{{ $media }}/images/stoa-logo.svg" alt="STOA Travel & Organizasyon" />
+            <a class="d-inline-flex align-items-center mb-2 link-dark text-decoration-none footer-logo" href="{{ $home }}" aria-label="STOA Travel">
+              <img src="{{ asset('assets/images/stoa-logo.svg') }}" alt="{{ $site }}" width="160" height="105" loading="lazy" />
             </a>
             <ul class="list-unstyled small text-muted">
-              <li class="mb-2">{{ $s['footer_text'] }}</li>
+              <li class="mb-2">{{ Setting::t('footer_text') }}</li>
             </ul>
           </div>
           <div class="col-6 col-lg-2 offset-lg-1 mb-3">
-            <h5>Neler Yapıyoruz ?</h5>
+            <h5>{{ __('Neler Yapıyoruz?') }}</h5>
             <ul class="list-unstyled">
               @foreach ($footerServices as $fs)
-                <li class="mb-2"><a href="{{ url($fs->slug) }}">{{ $fs->title }}</a></li>
+                <li class="mb-2"><a href="{{ $fs->localUrl() }}">{{ $fs->loc('title') }}</a></li>
               @endforeach
             </ul>
           </div>
 
           <div class="col-6 col-lg-2 mb-3">
-            <h5>Online Hizmetlerimiz</h5>
+            <h5>{{ __('Online Hizmetlerimiz') }}</h5>
             <ul class="list-unstyled">
               @foreach ($brands as $b)
                 <li class="mb-2"><a href="{{ $b->url }}" target="_blank" rel="noopener">{{ $b->name }}</a></li>
@@ -159,7 +191,7 @@
           </div>
 
           <div class="col-6 col-lg-2 mb-3">
-            <h5>Sosyal Medya</h5>
+            <h5>{{ __('Sosyal Medya') }}</h5>
             <ul class="list-unstyled">
               @if ($s['facebook'])
               <li class="mb-2">
@@ -179,11 +211,11 @@
           <div class="col-6 col-lg-2 mb-3">
             <div class="tursab text-center">
               <a href="{{ $s['tursab_url'] }}" target="_blank" rel="noopener">
-                <img class="img-fluid" src="{{ $media }}/images/tursab-dds-12818.webp" alt="TÜRSAB" />
+                <img class="img-fluid" src="{{ $media }}/images/tursab-dds-12818.webp" alt="TÜRSAB DDS 12818" loading="lazy" width="200" height="90" />
               </a>
             </div>
             <div class="iata text-center mt-3">
-              <img class="img-fluid" src="{{ $media }}/images/IATA_logo.webp" alt="IATA" />
+              <img class="img-fluid" src="{{ $media }}/images/IATA_logo.webp" alt="IATA" loading="lazy" width="120" height="76" />
             </div>
           </div>
         </div>
@@ -191,26 +223,31 @@
     </footer>
     <div class="container-fluid">
       <div class="text-center">
-        <p class="copyright mt-3">{{ str_replace('{yil}', date('Y'), $s['copyright']) }}</p>
+        <p class="copyright mt-3">{{ str_replace('{yil}', date('Y'), Setting::t('copyright')) }}</p>
       </div>
     </div>
 
     @hasSection('mosaic')<div class="bg"></div>@endif
 
-    <button onclick="topFunction()" id="upBtn" title="Sayfa Başına Dön" aria-label="Sayfa başına dön">
+    <button onclick="topFunction()" id="upBtn" title="{{ __('Sayfa başına dön') }}" aria-label="{{ __('Sayfa başına dön') }}">
       <i class="la la-chevron-up" aria-hidden="true"></i>
     </button>
 
-    <script src="{{ asset('assets/vendor/jquery.min.js') }}"></script>
-    <script src="{{ asset('assets/vendor/bootstrap.bundle.min.js') }}"></script>
+    <script src="{{ $v('assets/vendor/jquery.min.js') }}"></script>
+    <script src="{{ $v('assets/vendor/bootstrap.bundle.min.js') }}"></script>
     <script src="{{ $v('assets/js/main.js') }}"></script>
-    <script src="{{ asset('assets/js/wow.min.js') }}"></script>
-    <script src="{{ asset('assets/js/lightbox.min.js') }}"></script>
+    <script src="{{ $v('assets/js/wow.min.js') }}"></script>
+    <script src="{{ $v('assets/js/lightbox.min.js') }}"></script>
     <script src="{{ $v('assets/js/panel-ekleri.js') }}"></script>
     <script>
       new WOW({ mobile: false }).init();
-      var loader = document.getElementById("preloader");
-      window.addEventListener("load", function () { loader.style.display = "none"; });
+      // Yükleme ekranı: tüm videoları beklemeden, sayfa iskeleti hazır olunca kalkar.
+      (function () {
+        var loader = document.getElementById("preloader");
+        var hide = function () { if (loader) loader.style.display = "none"; };
+        if (document.readyState !== "loading") hide(); else document.addEventListener("DOMContentLoaded", hide);
+        setTimeout(hide, 1500);
+      })();
     </script>
   </body>
 </html>

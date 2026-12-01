@@ -64,6 +64,13 @@ class Settings extends Page
                 TextInput::make('facebook')->label('Facebook')->url(),
                 TextInput::make('tursab_url')->label('TÜRSAB doğrulama adresi')->url()->columnSpanFull(),
             ]),
+            Section::make('İngilizce (English)')->columns(2)->collapsed()->description('Sitenin /en sürümünde kullanılır. Boş bırakılırsa Türkçesi gösterilir.')->schema([
+                Textarea::make('hero_title_en')->label('Büyük başlık')->rows(3),
+                Textarea::make('hero_text_en')->label('Tanıtım metni')->rows(5),
+                Textarea::make('footer_text_en')->label('Logonun altındaki yazı')->rows(2),
+                TextInput::make('copyright_en')->label('Telif satırı'),
+                Textarea::make('default_meta_description_en')->label('Varsayılan açıklama (SEO)')->rows(2)->columnSpanFull(),
+            ]),
             Section::make('SEO ve ölçüm')->columns(2)->collapsed()->schema([
                 Textarea::make('default_meta_description')->label('Varsayılan açıklama')->rows(2)->columnSpanFull(),
                 TextInput::make('gtm_id')->label('Google Tag Manager'),

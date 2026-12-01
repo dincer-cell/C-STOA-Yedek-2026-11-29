@@ -1,9 +1,32 @@
 @extends('legacy.layout')
-@section('title', $service->meta_title ?: $service->title.' | STOA Travel & Organizasyon')
-@section('description', (string) ($service->meta_description ?: strip_tags(collect($service->sections)->pluck('body')->first() ?? '')))
-@section('body_class', 'page-service')
 @php
-    $sections = array_values($service->sections ?? []);
+    $sections = array_values($service->localizedSections());
+    $site = app()->getLocale() === 'en' ? 'STOA Travel & Organization' : 'STOA Travel & Organizasyon';
+    $firstImage = collect($sections)->pluck('media_ids')->flatten()->map(fn ($id) => $media[$id] ?? null)->filter()->first();
+@endphp
+@section('title', $service->loc('meta_title') ?: $service->loc('title').' | '.$site)
+@section('description', (string) ($service->loc('meta_description') ?: ($sections[0]['body'] ?? '')))
+@section('body_class', 'page-service')
+@if ($firstImage)
+@section('og_image', $firstImage->url)
+@endif
+@section('jsonld')
+    <script type="application/ld+json">{!! json_encode([
+        '@context' => 'https://schema.org', '@type' => 'BreadcrumbList',
+        'itemListElement' => [
+            ['@type' => 'ListItem', 'position' => 1, 'name' => $site, 'item' => app()->getLocale() === 'en' ? url('en') : url('/')],
+            ['@type' => 'ListItem', 'position' => 2, 'name' => $service->loc('title'), 'item' => $service->localUrl()],
+        ],
+    ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}</script>
+    <script type="application/ld+json">{!! json_encode([
+        '@context' => 'https://schema.org', '@type' => 'Service',
+        'name' => $service->loc('title'), 'serviceType' => $service->loc('title'),
+        'provider' => ['@id' => 'https://'.config('site.canonical_host').'/#organization'],
+        'areaServed' => ['Hatay', 'Gaziantep', 'Adana', 'Mersin'],
+        'url' => $service->localUrl(),
+    ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}</script>
+@endsection
+@php
     $count = count($sections);
     $color = $service->color ?: '#872828';
     $id = fn ($i) => 'v-pills-'.$i.'-'.\Illuminate\Support\Str::slug($sections[$i]['title'] ?? 'bolum');
@@ -13,14 +36,14 @@
 @section('top')
       <div class="landing container-fluid">
         <div class="head-section wow animate__animated animate__fadeInLeft" style="margin-top: 50px">
-          <h1 class="header-text">{{ $service->title }}</h1>
+          <h1 class="header-text">{{ $service->loc('title') }}</h1>
           <hr class="kg" style="border-color: {{ $color }}; color: {{ $color }}" />
         </div>
         <div class="info-section">
           <div class="row">
             <div class="col-md-4 mb-2">
-              @if ($service->subtitle)
-              <h2 class="alt-text mt-2 wow animate__animated animate__fadeInLeft">{{ $service->subtitle }}</h2>
+              @if ($service->loc('subtitle'))
+              <h2 class="alt-text mt-2 wow animate__animated animate__fadeInLeft">{{ $service->loc('subtitle') }}</h2>
               @endif
 
               <div class="side-menu nav flex-column nav-pills me-3 mt-3 wow animate__animated animate__fadeInLeft"

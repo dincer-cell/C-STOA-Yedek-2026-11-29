@@ -23,7 +23,7 @@
                   <div class="s-card-x">
                     <div class="s-logo-x">
                       @if ($site->logo)
-                        <img src="{{ $site->logo->url }}" alt="{{ $site->name }}" loading="lazy" />
+                        <img src="{{ $site->logo->url }}" alt="{{ $site->name }}" loading="lazy" width="240" height="160" />
                       @else
                         <span class="s-logo-text">{{ $site->name }}</span>
                       @endif
@@ -31,8 +31,8 @@
                     <h3 class="s-card-text s-name">{{ $site->name }}</h3>
                   </div>
                 </a>
-                @if ($site->description)
-                  <span class="s-desc">{{ $site->description }}</span>
+                @if ($site->loc('description'))
+                  <span class="s-desc">{{ $site->loc('description') }}</span>
                 @endif
               </div>
             @endforeach

@@ -1,63 +1,54 @@
+/* Yazı tipleri sunucudan, Türkçe/Latin karakterlere indirgenmiş woff2 (hız için) */
 @font-face{
     font-family: 'Be-Vietnam-Pro';
-    src: url('https://stoa-resource.s3.eu-central-1.amazonaws.com/fonts/BeVietnamPro/BeVietnamPro-Regular.eot');
-    src: url('https://stoa-resource.s3.eu-central-1.amazonaws.com/fonts/BeVietnamPro/BeVietnamPro-Regular.eot?#iefix') format('embedded-opentype'), url('https://stoa-resource.s3.eu-central-1.amazonaws.com/fonts/BeVietnamPro/BeVietnamPro-Regular.woff2') format('woff2'), url('/https://stoa-resource.s3.eu-central-1.amazonaws.com/fonts/BeVietnamPro/BeVietnamPro-Regular.woff') format('woff'), url('https://stoa-resource.s3.eu-central-1.amazonaws.com/fonts/BeVietnamPro/BeVietnamPro-Regular.ttf') format('truetype'), url('https://stoa-resource.s3.eu-central-1.amazonaws.com/fonts/BeVietnamPro/BeVietnamPro-Regular.svg#BeVietnamPro-Regular') format('svg');
+    src: url('../fonts/BeVietnamPro-Regular.woff2') format('woff2');
     font-weight: normal;
     font-style: normal;
     font-display: swap;
-  }
-
+}
 @font-face{
     font-family: 'Be-Vietnam-Pro-Medium';
-    src: url('https://stoa-resource.s3.eu-central-1.amazonaws.com/fonts/BeVietnamPro/BeVietnamPro-Medium.eot');
-    src: url('https://stoa-resource.s3.eu-central-1.amazonaws.com/fonts/BeVietnamPro/BeVietnamPro-Medium.eot?#iefix') format('embedded-opentype'), url('https://stoa-resource.s3.eu-central-1.amazonaws.com/fonts/BeVietnamPro/BeVietnamPro-Medium.woff2') format('woff2'), url('https://stoa-resource.s3.eu-central-1.amazonaws.com/fonts/BeVietnamPro/BeVietnamPro-Medium.woff') format('woff'), url('https://stoa-resource.s3.eu-central-1.amazonaws.com/fonts/BeVietnamPro/BeVietnamPro-Medium.ttf') format('truetype'), url('/https://stoa-resource.s3.eu-central-1.amazonaws.com/fonts/BeVietnamPro/BeVietnamPro-Medium.svg#BeVietnamPro-Medium') format('svg');
+    src: url('../fonts/BeVietnamPro-Medium.woff2') format('woff2');
     font-weight: normal;
     font-style: normal;
     font-display: swap;
-  }
-
+}
 @font-face{
     font-family: 'Inter-Regular';
-    src: url('https://stoa-resource.s3.eu-central-1.amazonaws.com/fonts/Inter/Inter-Regular.eot');
-    src: url('https://stoa-resource.s3.eu-central-1.amazonaws.com/fonts/Inter/Inter-Regular.eot?#iefix') format('embedded-opentype'), url('https://stoa-resource.s3.eu-central-1.amazonaws.com/fonts/Inter/Inter-Regular.woff2') format('woff2'), url('https://stoa-resource.s3.eu-central-1.amazonaws.com/fonts/Inter/Inter-Regular.woff') format('woff'), url('https://stoa-resource.s3.eu-central-1.amazonaws.com/fonts/Inter/Inter-Regular.ttf') format('truetype'), url('https://stoa-resource.s3.eu-central-1.amazonaws.com/fonts/Inter/Inter-Regular.svg#Inter-Regular') format('svg');
+    src: url('../fonts/Inter-Regular.woff2') format('woff2');
     font-weight: normal;
     font-style: normal;
     font-display: swap;
 }
-
 @font-face{
     font-family: 'Inter-SemiBold';
-    src: url('https://stoa-resource.s3.eu-central-1.amazonaws.com/fonts/Inter/Inter-SemiBold.eot');
-    src: url('https://stoa-resource.s3.eu-central-1.amazonaws.com/fonts/Inter/Inter-SemiBold.eot?#iefix') format('embedded-opentype'), url('https://stoa-resource.s3.eu-central-1.amazonaws.com/fonts/Inter/Inter-SemiBold.woff2') format('woff2'), url('https://stoa-resource.s3.eu-central-1.amazonaws.com/fonts/Inter/Inter-SemiBold.woff') format('woff'), url('https://stoa-resource.s3.eu-central-1.amazonaws.com/fonts/Inter/Inter-SemiBold.ttf') format('truetype'), url('https://stoa-resource.s3.eu-central-1.amazonaws.com/fonts/Inter/Inter-SemiBold.svg#Inter-SemiBold') format('svg');
+    src: url('../fonts/Inter-SemiBold.woff2') format('woff2');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face{
+    font-family: 'Inter-ExtraBold';
+    src: url('../fonts/Inter-ExtraBold.woff2') format('woff2');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face{
+    font-family: 'RobotoCondensed-Regular';
+    src: url('../fonts/RobotoCondensed-Regular.woff2') format('woff2');
     font-weight: normal;
     font-style: normal;
     font-display: swap;
 }
 
-@font-face{
-  font-family: 'Inter-ExtraBold';
-  src: url('https://stoa-resource.s3.eu-central-1.amazonaws.com/fonts/Inter/Inter-ExtraBold.eot');
-  src: url('https://stoa-resource.s3.eu-central-1.amazonaws.com/fonts/Inter/Inter-ExtraBold.eot?#iefix') format('embedded-opentype'), url('https://stoa-resource.s3.eu-central-1.amazonaws.com/fonts/Inter/Inter-ExtraBold.woff2') format('woff2'), url('https://stoa-resource.s3.eu-central-1.amazonaws.com/fonts/Inter/Inter-ExtraBold.woff') format('woff'), url('https://stoa-resource.s3.eu-central-1.amazonaws.com/fonts/Inter/Inter-ExtraBold.ttf') format('truetype'), url('https://stoa-resource.s3.eu-central-1.amazonaws.com/fonts/Inter/Inter-ExtraBold.svg#Inter-ExtraBold') format('svg');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face{
-  font-family: 'RobotoCondensed-Regular';
-  src: url('https://stoa-resource.s3.eu-central-1.amazonaws.com/fonts/RobotoCondensed/RobotoCondensed-Regular.eot');
-  src: url('https://stoa-resource.s3.eu-central-1.amazonaws.com/fonts/RobotoCondensed/RobotoCondensed-Regular.eot?#iefix') format('embedded-opentype'), url('https://stoa-resource.s3.eu-central-1.amazonaws.com/fonts/RobotoCondensed/RobotoCondensed-Regular.woff2') format('woff2'), url('https://stoa-resource.s3.eu-central-1.amazonaws.com/fonts/RobotoCondensed/RobotoCondensed-Regular.woff') format('woff'), url('https://stoa-resource.s3.eu-central-1.amazonaws.com/fonts/RobotoCondensed/RobotoCondensed-Regular.ttf') format('truetype'), url('https://stoa-resource.s3.eu-central-1.amazonaws.com/fonts/RobotoCondensed/RobotoCondensed-Regular.svg#RobotoCondensed-Regular') format('svg');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
 
   .bg {
     position: absolute;
     bottom: 150px;
     width: 1000px;
     height: 1000px;
-    background: url('https://stoa-resource.s3.eu-central-1.amazonaws.com/images/mozaik.jpg') no-repeat;
+    background: url('../images/mozaik.webp') no-repeat;
     opacity: .15;
     box-shadow: inset -20px -9px 100px 190px #fff;
     z-index: -99;

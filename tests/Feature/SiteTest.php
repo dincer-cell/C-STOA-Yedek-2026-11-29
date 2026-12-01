@@ -59,16 +59,65 @@ class SiteTest extends TestCase
     public function test_other_sites_come_from_panel_and_hidden_ones_disappear(): void
     {
         $this->get('/grup-sirketleri')
-            ->assertSee('https://turunual.com', false)
-            ->assertSee('https://gotransfertr.com', false);
+            ->assertSee('https://sdscyprus.com/tr/', false)
+            ->assertSee('https://gotransfertr.com', false)
+            ->assertDontSee('https://turunual.com', false)
+            ->assertDontSee('https://hatayvize.com', false);
+        $this->get('/')->assertSee('SDS Cyprus')->assertDontSee('otelinial.com');
 
-        Brand::where('name', 'gotransfertr.com')->update(['is_visible' => false]);
+        Brand::where('name', 'GoTransfer TR')->update(['is_visible' => false]);
         Brand::create(['name' => 'yenisite.com', 'url' => 'https://yenisite.com', 'is_visible' => true, 'sort' => 99]);
 
         $this->get('/grup-sirketleri')
             ->assertDontSee('https://gotransfertr.com', false)
             ->assertSee('https://yenisite.com', false);
         $this->get('/')->assertSee('yenisite.com'); // ana sayfa ve alt bilgi
+    }
+
+    public function test_english_site(): void
+    {
+        $this->get('/en')->assertOk()
+            ->assertSee('<html lang="en">', false)
+            ->assertSee('hreflang="tr" href="https://stoatravel.com/"', false)
+            ->assertSee('/en/congress-services', false);
+        $this->get('/en/congress-services')->assertOk()
+            ->assertSee('Exhibition & Congress Stands (SDS Cyprus)')
+            ->assertSee('<link rel="canonical" href="https://stoatravel.com/en/congress-services"', false)
+            ->assertSee('hreflang="tr" href="https://stoatravel.com/kongre-hizmetleri"', false);
+        $this->get('/en/transfer-services')->assertOk()->assertSee('gotransfertr.com', false);
+        $this->get('/en/about-us')->assertOk();
+        $this->get('/en/kongre-hizmetleri')->assertRedirect('/en/congress-services')->assertStatus(301);
+        $this->get('/en/yok-boyle-sayfa')->assertNotFound();
+        $this->get('/kongre-hizmetleri')->assertOk()
+            ->assertSee('Fuar ve Kongre Standları (SDS Cyprus)')
+            ->assertSee('hreflang="en" href="https://stoatravel.com/en/congress-services"', false);
+    }
+
+    public function test_sitemap_lists_both_languages(): void
+    {
+        $this->get('/sitemap.xml')->assertOk()
+            ->assertSee('<loc>http://localhost/en/congress-services</loc>', false)
+            ->assertSee('hreflang="x-default"', false);
+    }
+
+    public function test_content_update_is_idempotent(): void
+    {
+        $before = Service::where('slug', 'kongre-hizmetleri')->first()->sections;
+        $this->seed(\Database\Seeders\Guncelleme202612Seeder::class);
+        $this->assertCount(count($before), Service::where('slug', 'kongre-hizmetleri')->first()->sections);
+        $this->assertSame(2, Brand::where('is_visible', true)->count());
+    }
+
+    public function test_panel_forms_open(): void
+    {
+        $user = \App\Models\User::first() ?? \App\Models\User::factory()->create();
+        $this->actingAs($user);
+        $service = Service::where('slug', 'kongre-hizmetleri')->first();
+        $this->get('/panel/services/'.$service->id.'/edit')->assertOk();
+        $page = \App\Models\Page::first();
+        $this->get('/panel/pages/'.$page->id.'/edit')->assertOk();
+        $this->get('/panel/brands/'.Brand::first()->id.'/edit')->assertOk();
+        $this->get('/panel/settings')->assertOk();
     }
 
     public function test_unpublished_service_is_hidden(): void

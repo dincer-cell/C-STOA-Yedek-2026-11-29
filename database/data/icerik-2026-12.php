@@ -34,12 +34,12 @@ return [
 
     // SEO başlıkları ve açıklamaları (Türkçe)
     'meta' => [
-        'kongre-hizmetleri' => ['Kongre ve Toplantı Organizasyonu | Hatay, Gaziantep, Adana | STOA Travel', 'Hatay, Gaziantep, Adana ve Mersin’de kongre organizasyonu: personel, ses, ışık, projeksiyon, sahne, stand, baskı, catering ve transfer tek elden.'],
-        'rehber-ve-tur-hizmetleri' => ['Rehber ve Tur Hizmetleri | Kültür, Yurt Dışı ve Gurme Turları | STOA Travel', 'Hatay, Gaziantep ve Adana kalkışlı kültür turları, yurt dışı turlar, gurme turları ve kişiye özel turlar. Bölgeyi bilen rehberler ve seyahat sigortası.'],
-        'otel-hizmetleri' => ['Otel Rezervasyonu | Tatil, Şehir, Balayı ve Kıbrıs Otelleri | STOA Travel', 'Yurt içi tatil ve şehir otelleri, yurt dışı otel rezervasyonu, balayı otelleri ve Kıbrıs otellerinde erken rezervasyon fırsatları. Hemen bilgi alın.'],
-        'vize-hizmetleri' => ['Vize Hizmetleri | Ticari, Turistik ve Öğrenci Vizesi | STOA Travel', 'Hatay ve Gaziantep’te ticari, turistik ve öğrenci vizesi başvurularınızı vize departmanımız yürütür. Evrak ve randevu süreçlerinde destek.'],
+        'kongre-hizmetleri' => ['Kongre Organizasyonu Hatay, Gaziantep, Adana | STOA Travel', 'Hatay, Gaziantep, Adana ve Mersin’de kongre organizasyonu: personel, ses, ışık, projeksiyon, sahne, stand, baskı, catering ve transfer tek elden.'],
+        'rehber-ve-tur-hizmetleri' => ['Kültür, Yurt Dışı ve Gurme Turları | STOA Travel', 'Hatay, Gaziantep ve Adana kalkışlı kültür turları, yurt dışı turlar, gurme turları ve kişiye özel turlar. Bölgeyi bilen rehberler ve seyahat sigortası.'],
+        'otel-hizmetleri' => ['Otel Rezervasyonu: Tatil, Balayı, Kıbrıs | STOA Travel', 'Yurt içi tatil ve şehir otelleri, yurt dışı otel rezervasyonu, balayı otelleri ve Kıbrıs otellerinde erken rezervasyon fırsatları. Hemen bilgi alın.'],
+        'vize-hizmetleri' => ['Ticari, Turistik ve Öğrenci Vizesi | STOA Travel', 'Hatay ve Gaziantep’te ticari, turistik ve öğrenci vizesi başvurularınızı vize departmanımız yürütür. Evrak ve randevu süreçlerinde destek.'],
         'ucak-bileti-hizmetleri' => ['Uçak Bileti | IATA Acentesi STOA Travel', 'IATA acentesi STOA Travel’dan yurt içi ve yurt dışı uçak bileti. Birçok havayolunun direkt ve aktarmalı uçuşları, uygun fiyatlar ve hızlı rezervasyon.'],
-        'transfer-hizmetleri' => ['Transfer Hizmetleri | Havalimanı VIP Transfer ve Araç Tahsisi | STOA Travel', 'Hatay, Gaziantep, Adana ve Mersin’de otobüs, midibüs, VIP ve binek araç tahsisi; GoTransfer TR ile 10 havalimanından sabit fiyatlı VIP transfer.'],
+        'transfer-hizmetleri' => ['Havalimanı VIP Transfer ve Araç Tahsisi | STOA Travel', 'Hatay, Gaziantep, Adana ve Mersin’de otobüs, midibüs, VIP ve binek araç tahsisi; GoTransfer TR ile 10 havalimanından sabit fiyatlı VIP transfer.'],
     ],
     'page_meta' => [
         'hakkimizda' => ['Hakkımızda | STOA Travel & Organizasyon', 'STOA Travel & Organizasyon: Gaziantep’te A Grubu seyahat acentesi (TÜRSAB 12818) ve IATA acentesi. Kongre, tur, otel, vize, uçak bileti ve transfer.'],
@@ -91,7 +91,7 @@ return [
         'kongre-hizmetleri' => [
             'slug' => 'congress-services', 'title' => 'Congress Services', 'card_title' => "congress\nservices",
             'subtitle' => 'Our Congress Organisation Services',
-            'meta_title' => 'Congress & Meeting Organisation in Hatay, Gaziantep and Adana | STOA Travel',
+            'meta_title' => 'Congress Organisation in Hatay & Gaziantep | STOA Travel',
             'meta_description' => 'Congress organisation in Hatay, Gaziantep, Adana and Mersin: staff, sound, lighting, projection, stage, stands, printing, catering and transfers.',
             'sections' => [
                 ['Operations Planning & Project Support', $p('For meetings and congresses in Hatay (Antakya), Gaziantep, Adana and Mersin, our young, dynamic and friendly team is your local partner.', 'From the first preparations to the closing day, we support you operationally at every step: planning and budgeting, identifying requirements and preparing programmes, either on your behalf or together with you.')],
@@ -116,7 +116,7 @@ return [
         'rehber-ve-tur-hizmetleri' => [
             'slug' => 'guide-and-tour-services', 'title' => 'Guide and Tour Services', 'card_title' => "guide &\ntour services",
             'subtitle' => 'Our Guide & Tour Services',
-            'meta_title' => 'Guided Tours | Cultural, International and Food Tours | STOA Travel',
+            'meta_title' => 'Cultural, International and Food Tours | STOA Travel',
             'meta_description' => 'Cultural tours from Hatay, Gaziantep and Adana, international tours, food tours and tailor-made trips with local guides and travel insurance.',
             'sections' => [
                 ['Domestic Cultural Tours', $p('As general sales agent for Jolly Tur, we book all of their tours departing from Hatay, Mersin, Gaziantep, Adana and Kahramanmaraş, by phone or at our office.', 'Cultural tours are the practical way to discover Türkiye’s history, cuisine and nature: day trips, weekend breaks and longer routes such as Cappadocia, the Aegean villages, the Black Sea and the GAP region, all with experienced guides and detailed programmes at affordable prices.')],
@@ -129,7 +129,7 @@ return [
         'otel-hizmetleri' => [
             'slug' => 'hotel-services', 'title' => 'Hotel Services', 'card_title' => "hotel\nservices",
             'subtitle' => 'Our Hotel Services',
-            'meta_title' => 'Hotel Booking | Resort, City, Honeymoon and Cyprus Hotels | STOA Travel',
+            'meta_title' => 'Hotel Booking: Resorts, Honeymoon, Cyprus | STOA Travel',
             'meta_description' => 'Resort and city hotels in Türkiye, international hotel bookings, honeymoon hotels and early-booking deals for North Cyprus hotels.',
             'sections' => [
                 ['Holiday Hotels in Türkiye', $p('Swim in blue-flag seas, relax in green nature and enjoy Türkiye’s best resorts in Antalya, Bodrum, Marmaris, Fethiye, Alanya and Alaçatı. Call us on 0326 502 00 06 or visit our office to speak to our travel consultants.', 'With early booking you can stay in all-inclusive hotels, holiday villages and boutique hotels at prices well below the season rates, with flexible payment options.')],
@@ -142,7 +142,7 @@ return [
         'vize-hizmetleri' => [
             'slug' => 'visa-services', 'title' => 'Visa Services', 'card_title' => "visa\nservices",
             'subtitle' => 'Our Visa Services',
-            'meta_title' => 'Visa Services | Business, Tourist and Student Visas | STOA Travel',
+            'meta_title' => 'Business, Tourist and Student Visas | STOA Travel',
             'meta_description' => 'Our visa department handles business, tourist and student visa applications for travellers in Hatay and Gaziantep, including documents and appointments.',
             'sections' => [
                 ['Business Visas', $p('For business owners and employees in Hatay travelling to trade fairs, business meetings or trade visits in countries that require a visa, our visa department handles the application process.', 'More information online: <a href="https://hatayvize.com" target="_blank" rel="noopener">hatayvize.com</a>')],
@@ -162,7 +162,7 @@ return [
         'transfer-hizmetleri' => [
             'slug' => 'transfer-services', 'title' => 'Transfer Services', 'card_title' => "transfer\nservices",
             'subtitle' => 'Our Transfer Services',
-            'meta_title' => 'Transfers | Airport VIP Transfers and Vehicle Hire | STOA Travel',
+            'meta_title' => 'Airport VIP Transfers and Vehicle Hire | STOA Travel',
             'meta_description' => 'Coach, midibus, VIP and car hire with driver in Hatay, Gaziantep, Adana and Mersin, plus fixed-price airport VIP transfers from 10 airports with GoTransfer TR.',
             'sections' => [
                 ['Coach Hire & Transfers', $p('Coaches for your events in Hatay, Gaziantep, Adana and Mersin, with D2 licence, 40, 46 and 50 seat options, fridge and coffee and tea machine. Contact our sales team for prices.')],

@@ -26,6 +26,19 @@
     });
   }
 
+  // Hız: kart videoları sayfa açılışında indirilmez; karta yaklaşınca ilk kare yüklenir.
+  var lazy = document.querySelectorAll('video[data-lazy-video]');
+  if ('IntersectionObserver' in window) {
+    var lio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.preload = 'metadata'; en.target.load(); lio.unobserve(en.target); }
+      });
+    }, { rootMargin: '0px' });
+    lazy.forEach(function (v) { lio.observe(v); });
+  } else {
+    lazy.forEach(function (v) { v.preload = 'metadata'; });
+  }
+
   // Dokunmatik ekranda "üzerine gelme" yok: ekranda görünen kart videosu kendiliğinden oynar.
   var touch = window.matchMedia('(hover: none)').matches;
   if (touch && 'IntersectionObserver' in window) {

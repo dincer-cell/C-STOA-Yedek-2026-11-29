@@ -18,17 +18,17 @@
         <div class="row">
           <div class="col-md-6">
             <div class="d-flex align-items-end left-text">
-              <h1 class="landing-text animate__animated animate__backInLeft">{!! nl2br(e($s['hero_title'])) !!}</h1>
+              <h1 class="landing-text animate__animated animate__backInLeft">{!! nl2br(e(\App\Models\Setting::t('hero_title'))) !!}</h1>
             </div>
             <hr class="solid mt-4 animate__animated animate__backInLeft" />
             <div class="content mt-4 animate__animated animate__backInLeft">
-              <p>{!! nl2br(e($s['hero_text'])) !!}</p>
+              <p>{!! nl2br(e(\App\Models\Setting::t('hero_text'))) !!}</p>
             </div>
 
             <div class="disc-sec text-center mt-5 animate__animated animate__backInUp">
               <a href="#hizmetlerimiz">
                 <div class="d-sec-content animate__animated animate__shakeY">
-                  <h2 class="discover">Keşfet</h2>
+                  <h2 class="discover">{{ __('Keşfet') }}</h2>
                   <i class="las la-angle-double-down"></i>
                 </div>
               </a>
@@ -60,7 +60,7 @@
       <div class="container-fluid">
         <div class="header text-center">
           <div class="header-content">
-            <h2 class="wow header-text animate__animated animate__fadeIn">Neler Yapıyoruz ?</h2>
+            <h2 class="wow header-text animate__animated animate__fadeIn">{{ __('Neler Yapıyoruz?') }}</h2>
             <hr class="wow snake mt-3 animate__animated animate__fadeInLeft" style="margin: auto" />
           </div>
         </div>
@@ -75,18 +75,18 @@
                 $color = $service->color ?: '#872828';
               @endphp
               <div class="wow col-md-4 d-flex justify-content-{{ $c['justify'] }} service-card animate__animated animate__{{ $c['anim'] }}">
-                <a href="{{ url($service->slug) }}" aria-label="{{ $service->title }}">
+                <a href="{{ $service->localUrl() }}" aria-label="{{ $service->loc('title') }}">
                   <div class="{{ $card }}">
                     <figure class="{{ $thumb }}">
                       @if ($service->video)
-                      <video loop muted playsinline preload="metadata" onmouseover="this.play()" onmouseout="this.pause()">
+                      <video loop muted playsinline preload="none" data-lazy-video onmouseover="this.play()" onmouseout="this.pause()">
                         <source src="{{ $service->video->url }}{{ $service->video_start ? '#t='.rtrim(rtrim(number_format((float) $service->video_start, 1, '.', ''), '0'), '.') : '' }}" type="video/mp4" />
                       </video>
                       @endif
                     </figure>
                   </div>
                 </a>
-                <a href="{{ url($service->slug) }}" class="{{ $i < 3 ? $c['title'] : $c['title2'] }}" tabindex="-1">{!! nl2br(e($service->card_title ?: $service->title)) !!}</a>
+                <a href="{{ $service->localUrl() }}" class="{{ $i < 3 ? $c['title'] : $c['title2'] }}" tabindex="-1">{!! nl2br(e($service->loc('card_title') ?: $service->loc('title'))) !!}</a>
                 <hr class="{{ $i < 3 ? $c['line'] : $c['line2'] }}" style="border-color: {{ $color }}; color: {{ $color }}" />
               </div>
             @endforeach
@@ -103,7 +103,7 @@
         <div class="container-fluid">
           <div class="header text-center">
             <div class="header-content">
-              <h2 class="wow header-text animate__animated animate__fadeIn">İletişim</h2>
+              <h2 class="wow header-text animate__animated animate__fadeIn">{{ __('İletişim') }}</h2>
               <hr class="wow snake mt-3 animate__animated animate__fadeInLeft" style="margin: auto" />
             </div>
           </div>

@@ -120,3 +120,31 @@ a.card__title, a.card2__title, a.card3__title, a.card4__title { color: #000; }
   .animate__animated { animation: none !important; }
 }
 @media (hover: none) { .service-card video.is-playing { filter: grayscale(0%) !important; } }
+
+/* Dil seçici (TR / EN): hamburger menünün solunda */
+.lang-switch {
+  position: absolute;
+  top: 2.85em;
+  right: 7em;
+  z-index: 999;
+  min-width: 2.6em;
+  padding: .3em .55em;
+  border: 2px solid #222;
+  border-radius: 6px;
+  font-family: 'Inter-SemiBold', sans-serif;
+  font-size: .9rem;
+  line-height: 1.2;
+  letter-spacing: .05em;
+  text-align: center;
+  color: #222;
+  text-decoration: none;
+  background: rgba(255, 255, 255, .85);
+  transition: background .2s, color .2s;
+}
+.lang-switch:hover, .lang-switch:focus-visible { background: #872828; border-color: #872828; color: #fff; }
+@media (max-width: 767.98px) {
+  .lang-switch { top: 2.6em; right: 5.6em; font-size: .8rem; }
+}
+
+/* Grup şirketleri: az sayıda kart olduğunda ortala */
+.site-links { justify-content: center; }

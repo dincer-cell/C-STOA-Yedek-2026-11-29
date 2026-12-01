@@ -3,7 +3,7 @@
 use App\Http\Controllers\SiteController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', [SiteController::class, 'home'])->name('home');
+Route::get('/', [SiteController::class, 'home'])->middleware(\App\Http\Middleware\SetLocale::class)->name('home');
 Route::get('/sitemap.xml', [SiteController::class, 'sitemap']);
 Route::get('/robots.txt', [SiteController::class, 'robots']);
 
@@ -13,4 +13,4 @@ Route::prefix('en')->middleware(\App\Http\Middleware\SetLocale::class.':en')->gr
     Route::get('/{slug}', [SiteController::class, 'show'])->where('slug', '[a-z0-9\-]+')->name('en.page');
 });
 
-Route::get('/{slug}', [SiteController::class, 'show'])->where('slug', '(?!kurulum$|en$)[a-z0-9\-]+')->name('page');
+Route::get('/{slug}', [SiteController::class, 'show'])->where('slug', '(?!kurulum$|en$)[a-z0-9\-]+')->middleware(\App\Http\Middleware\SetLocale::class)->name('page');
