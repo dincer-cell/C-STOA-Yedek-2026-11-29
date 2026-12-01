@@ -52,8 +52,8 @@ Kurulum adresi bir kez çalışır (`stoa-app/storage/installed.lock`). Tekrar g
 ## 5. Yayına alma (yayın günü, az trafikli saatte)
 
 1. Mevcut `httpdocs` içeriğini bilgisayara yedekleyin (29.11.2026 yedeği zaten var), sunucuda `httpdocs` içindeki
-   eski `.html` dosyalarını, `assets` klasörünü ve `.htaccess`'i `_eski-site` klasörüne taşıyın.
-   `uploads/bilimsel-program.pdf` yerinde kalsın.
+   eski `.html` dosyalarını, `assets` ve `uploads` klasörlerini ve `.htaccess`'i `_eski-site` klasörüne taşıyın.
+   Eski dosyaların hiçbiri yeni siteye geri yüklenmez (eski `uploads/bilimsel-program.pdf` artık gerekmiyor).
 2. Paketteki `httpdocs` içeriğini `httpdocs`'a yükleyin (`index.php` orijinal hâliyle: `/../stoa-app`).
 3. `.env`: `APP_URL=https://stoatravel.com`, `SITE_PREVIEW=false`, `SITE_NOINDEX=false`, `UPLOADS_DIR=../httpdocs/uploads`.
 4. Ayar önbelleğini yenilemek için `stoa-app/bootstrap/cache/config.php` dosyasını silin.
