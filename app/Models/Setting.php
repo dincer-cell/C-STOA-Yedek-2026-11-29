@@ -17,7 +17,7 @@ class Setting extends Model
         'facebook' => 'https://www.facebook.com/stoatravel',
         'tursab_url' => 'https://www.tursab.org.tr/tr/ddsv',
         'hero_title' => "stoa\ntravel &\norganizasyon",
-        'hero_text' => "Stoa Travel Ve Organizasyon Hizmetleri Ltd. Şti. Gaziantep İlinde A Grubu Seyahat Acentesi ve IATA Acente Olarak Faaliyet Göstermektedir.\n\nYurtdışı Turlar, Vize Hizmetleri, Yurtiçi Oteller, Tatil Otelleri, Yurtdışı Otelleri, Cruise Turları, Nehir Turları, Uçak Biletleri, Gaziantep Kalkış Kültür Turları Hizmetleriyle Sizleri Bekliyor...",
+        'hero_text' => "Stoa Travel ve Organizasyon Hizmetleri Ltd. Şti., Gaziantep’te A Grubu seyahat acentesi ve IATA acentesi olarak faaliyet göstermektedir.\n\nYurt dışı turlar, vize hizmetleri, yurt içi ve yurt dışı oteller, tatil otelleri, cruise ve nehir turları, uçak biletleri ve Gaziantep kalkışlı kültür turlarıyla sizleri bekliyoruz.",
         'hero_video_1' => '',
         'hero_video_2' => '',
         'hero_video_3' => '',
@@ -25,7 +25,13 @@ class Setting extends Model
         'copyright' => '© {yil} STOA Team | Tüm hakları saklıdır.',
         'gtm_id' => 'GTM-TRD9BG9',
         'ga_id' => 'G-LTSQ3CWR19',
-        'default_meta_description' => 'Stoa Travel Ve Organizasyon Hizmetleri Ltd. Şti. Gaziantep İlinde A Grubu Seyahat Acentesi ve IATA Acente Olarak Faaliyet Göstermektedir. Yurtdışı Turlar, Vize Hizmetleri, Oteller, Uçak Biletleri ve Kültür Turları.',
+        'default_meta_description' => 'Stoa Travel ve Organizasyon Hizmetleri Ltd. Şti., Gaziantep’te A Grubu seyahat acentesi ve IATA acentesi olarak faaliyet göstermektedir. Yurt dışı turlar, vize hizmetleri, oteller, uçak biletleri ve kültür turları.',
+        // İngilizce sürüm (boş bırakılırsa Türkçesi gösterilir)
+        'hero_title_en' => "stoa\ntravel &\norganization",
+        'hero_text_en' => "Stoa Travel & Organization is an A-Group travel agency (TÜRSAB licence 12818) and IATA agent based in Gaziantep, Türkiye.\n\nCongress and event organisation, guided and cultural tours, hotel bookings, visa services, flight tickets and transfers across Hatay, Gaziantep, Adana and Mersin.",
+        'footer_text_en' => 'A stoa is a covered, colonnaded walkway that stood beside the agora in ancient Greek architecture.',
+        'copyright_en' => '© {yil} STOA Team | All rights reserved.',
+        'default_meta_description_en' => 'Stoa Travel & Organization: A-Group travel agency and IATA agent in Gaziantep, Türkiye. Congress organisation, tours, hotels, visas, flights and transfers.',
     ];
 
     public $incrementing = false;
@@ -56,6 +62,17 @@ class Setting extends Model
     public static function get_(string $key, $default = null)
     {
         return self::all_()[$key] ?? $default;
+    }
+
+    /** Geçerli dile göre ayar: İngilizcede önce "_en" anahtarına bakar. */
+    public static function t(string $key): ?string
+    {
+        $all = self::all_();
+        if (app()->getLocale() === 'en' && filled($all[$key.'_en'] ?? null)) {
+            return $all[$key.'_en'];
+        }
+
+        return $all[$key] ?? null;
     }
 
     public static function put(array $values): void

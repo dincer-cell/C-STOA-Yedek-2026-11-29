@@ -10,7 +10,7 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        $this->call(LegacyContentSeeder::class);
+        $this->call([LegacyContentSeeder::class, Guncelleme202612Seeder::class]);
 
         $email = env('ADMIN_EMAIL', 'info@stoatravel.com');
         if (! User::where('email', $email)->exists()) {

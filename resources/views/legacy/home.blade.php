@@ -95,7 +95,8 @@
       </div>
     </section>
 
-    @include('legacy.partials.online-sites', ['title' => 'Online Hizmetlerimiz', 'sectionClass' => 'mid-online'])
+
+    @include('legacy.partials.online-sites', ['title' => __('Online Hizmetlerimiz'), 'sectionClass' => 'mid-online'])
 
     <section class="bot-contact" id="iletisim">
       <div class="contact">
