@@ -7,6 +7,7 @@ use Database\Seeders\DatabaseSeeder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Schema;
 
 /**
  * SSH olmayan IHS hostingi için tek seferlik kurulum:
@@ -32,7 +33,9 @@ class InstallController
             $log[] = 'Uygulama anahtarı üretildi.';
         }
 
-        Artisan::call('migrate', ['--force' => true]);
+        // Yarım kalmış bir önceki denemenin tablolarını temizleyip baştan kur (kurulum hiç bitmediyse).
+        $command = Schema::hasTable('services') ? 'migrate' : 'migrate:fresh';
+        Artisan::call($command, ['--force' => true]);
         $log[] = trim(Artisan::output()) ?: 'Tablolar güncel.';
 
         if (Service::count() === 0) {
