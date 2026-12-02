@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 64" role="img" aria-label="GoTransfer TR">
+  <rect x="2" y="12" width="40" height="40" rx="11" fill="#1B2A4A"/>
+  <path d="M10 38 C16 22 28 42 34 26" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  <circle cx="10" cy="38" r="3" fill="#D7B95D"/>
+  <circle cx="34" cy="26" r="3" fill="#D7B95D"/>
+  <text x="52" y="40" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700" fill="#1B2A4A">GoTransfer<tspan fill="#85680D"> TR</tspan></text>
+</svg>

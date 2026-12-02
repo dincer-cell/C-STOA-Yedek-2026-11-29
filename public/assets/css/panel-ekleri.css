@@ -1,0 +1,150 @@
+/* Panel ile gelen ekler ve mobil düzeltmeler. Eski tasarım main.css'te aynen duruyor. */
+
+/* Hamburger artık <button>: tarayıcı düğme görünümünü sıfırla */
+button.hamburger { border: 0; padding: 0; }
+button.hamburger:focus-visible { outline: 2px solid #872828; outline-offset: 4px; }
+
+/* Panelden gelen metinler eski .cont-text görünümünde */
+.cont-body p, .cont-body li { font-family: 'Be-Vietnam-Pro'; font-size: 1.2em; line-height: 1.1; }
+.cont-body li { margin-bottom: .4em; }
+.cont-body a, .page-text a { color: #872828; }
+.cont-body h2, .cont-body h3 { font-family: 'Inter-SemiBold'; margin-top: 1em; }
+.info-section > .page-text { margin-top: 2rem; max-width: 60rem; }
+p.content-text.h4 { margin-bottom: .5rem; }
+.content-text a { color: inherit; }
+.alt-text { line-height: 1.1; }
+
+/* Ana sayfa kart başlıkları artık bağlantı: eski renkleri koru */
+a.card__title, a.card2__title, a.card3__title, a.card4__title { color: #000; }
+
+/* Online hizmetler / diğer sitelerimiz kartları (eski s-card görünümü, panelden çoğaltılabilir) */
+.site-links { row-gap: 3rem; }
+.site-link { display: flex; flex-direction: column; align-items: center; }
+.s-card-x {
+  width: 300px; height: 300px; max-width: 100%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.2rem;
+  background-color: #F9F9F9; transition: box-shadow .56s ease-in-out;
+}
+.site-link a:hover .s-card-x, .site-link a:focus-visible .s-card-x {
+  box-shadow: 0 24px 38px 3px color-mix(in srgb, var(--site-color) 14%, transparent),
+              0 9px 46px 8px color-mix(in srgb, var(--site-color) 12%, transparent),
+              0 11px 15px -7px color-mix(in srgb, var(--site-color) 20%, transparent);
+}
+.s-logo-x { height: 150px; width: 220px; display: flex; align-items: center; justify-content: center; }
+.s-logo-x img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.s-logo-text { font-family: 'Inter-ExtraBold'; font-size: 1.8rem; color: var(--site-color); }
+.s-name { color: var(--site-color); font-size: 1.5rem; margin: 0; }
+.s-desc { margin-top: 1.2rem; color: #000; font-family: 'Inter-SemiBold'; font-size: 1.4rem; line-height: 1; text-align: center; }
+.brand-page .sites { margin-top: 3rem !important; }
+
+/* ---------- Telefon ve tablet ---------- */
+@media (max-width: 767.98px) {
+  html, body { overflow-x: hidden; }
+  body { padding: 6.5em 1em 0; }
+
+  .logo { width: 7em; height: auto; top: 1.2em; left: 1em; }
+  .hamburger { top: 2.2em; right: 1.2em; }
+
+  .landing-text { font-size: 3.2em; }
+  .left-text { height: auto; min-height: 150px; }
+  .content { font-size: 1.1em; }
+
+  /* Ana sayfa hizmet kartları: başlıklar kartın altına, ekran genişliğinde */
+  .top-land { margin-top: 90px; }
+  .categories .row { row-gap: 2.5rem; margin-top: 2rem; }
+  .service-card { flex-direction: column; align-items: center; }
+  .service-card > a:first-child { width: 100%; max-width: 340px; }
+  .service-card .card2, .service-card .card3, .service-card .card4, .service-card .card5 {
+    width: 100%; height: 240px; margin-top: 0 !important;
+  }
+  .service-card figure { margin: 0; }
+  .service-card video { width: 100% !important; height: 100% !important; object-fit: cover; }
+  .service-card .card__title, .service-card .card2__title, .service-card .card3__title, .service-card .card4__title {
+    position: static; transform: none !important; font-size: 2rem; margin-top: -1.1em; text-align: center; z-index: 2;
+  }
+  .service-card hr { position: static; transform: none !important; width: 120px; margin: .8rem auto 0; }
+
+  /* Online hizmetler */
+  .mid-online, .bot-contact { margin-top: 90px; }
+  .sites { margin-top: 2rem !important; }
+  .site-links { row-gap: 1.8rem; }
+  .site-link { padding: 0 .4rem; }
+  .site-link > a { width: 100%; }
+  .s-card-x { width: 100%; height: auto; aspect-ratio: 1 / 1; gap: .5rem; padding: .8rem; }
+  .s-logo-x { height: 62%; width: 88%; }
+  .s-logo-text { font-size: 1.05rem; text-align: center; word-break: break-word; }
+  .s-name { font-size: .95rem; }
+  .s-desc { font-size: 1rem; margin-top: .6rem; }
+
+  /* İletişim */
+  .content-text { font-size: 1.35em; }
+  .contact .ratio iframe { margin-top: 1.5rem !important; }
+
+  /* Hizmet sayfaları: sol menü yatay kaydırılan sekmelere dönüşür */
+  .head-section { margin-top: 10px !important; }
+  .header-text { font-size: 2em; line-height: 1.05; }
+  .side-menu { margin-right: 0 !important; }
+  .side-menu .btn { padding: .45rem .75rem; font-size: .95rem; }
+  .tab-content { margin-top: 1.5rem !important; scroll-margin-top: 1rem; }
+  .cont-head-text { font-size: 1.6em; }
+  .cont-body p, .cont-body li, .cont-text { font-size: 1.05em; line-height: 1.35; }
+  .masonry { column-count: 2; column-gap: 10px; }
+  .masonry .mItem { margin-bottom: 10px; }
+
+  /* Menü */
+  .fsmenu--list-element > a > span { font-size: 1.8em !important; }
+
+  #upBtn { right: 14px; bottom: 14px; padding: 10px 13px; }
+  .bg { display: none; }
+  .bd-footer { padding-top: 1.5rem !important; padding-bottom: 1.5rem !important; }
+  .bd-footer .container { padding-top: 1rem !important; padding-bottom: 1rem !important; }
+}
+
+@media (max-width: 380px) {
+  .landing-text { font-size: 2.7em; }
+  .masonry { column-count: 1; }
+}
+
+/* Tablet: üçlü kart düzeni sığmadığında ikili */
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  .service-card { flex-direction: column; align-items: center; margin-bottom: 3rem; }
+  .service-card .card2, .service-card .card3, .service-card .card4, .service-card .card5 { width: 100%; max-width: 275px; margin-top: 0 !important; }
+  .service-card video { width: 100% !important; height: 100% !important; object-fit: cover; }
+  .service-card .card__title, .service-card .card2__title, .service-card .card3__title, .service-card .card4__title {
+    position: static; transform: none !important; font-size: 2rem; margin-top: -1em; text-align: center;
+  }
+  .service-card hr { position: static; transform: none !important; margin: .8rem auto 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate__animated { animation: none !important; }
+}
+@media (hover: none) { .service-card video.is-playing { filter: grayscale(0%) !important; } }
+
+/* Dil seçici (TR / EN): hamburger menünün solunda */
+.lang-switch {
+  position: absolute;
+  top: 2.85em;
+  right: 7em;
+  z-index: 999;
+  min-width: 2.6em;
+  padding: .3em .55em;
+  border: 2px solid #222;
+  border-radius: 6px;
+  font-family: 'Inter-SemiBold', sans-serif;
+  font-size: .9rem;
+  line-height: 1.2;
+  letter-spacing: .05em;
+  text-align: center;
+  color: #222;
+  text-decoration: none;
+  background: rgba(255, 255, 255, .85);
+  transition: background .2s, color .2s;
+}
+.lang-switch:hover, .lang-switch:focus-visible { background: #872828; border-color: #872828; color: #fff; }
+@media (max-width: 767.98px) {
+  .lang-switch { top: 2.6em; right: 5.6em; font-size: .8rem; }
+}
+
+/* Grup şirketleri: az sayıda kart olduğunda ortala */
+.site-links { justify-content: center; }
