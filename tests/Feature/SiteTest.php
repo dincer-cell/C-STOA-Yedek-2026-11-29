@@ -114,6 +114,20 @@ class SiteTest extends TestCase
         $this->assertSame(4, Brand::where('is_visible', true)->count());
     }
 
+    public function test_texts_follow_group_companies(): void
+    {
+        $this->seed(\Database\Seeders\Guncelleme202612cSeeder::class); // tekrar çalıştırma güvenli olmalı
+        $this->assertCount(7, Service::where('slug', 'transfer-hizmetleri')->first()->sections);
+        $this->get('/transfer-hizmetleri')->assertSee('Araç Kiralama (Stoa Rent a Car)')->assertSee('https://stoarentacar.com', false);
+        $this->get('/en/transfer-services')->assertSee('Car Rental (Stoa Rent a Car)');
+        $this->get('/rehber-ve-tur-hizmetleri')->assertSee('Lüks Özel Turlar (Stoa Privé)');
+        $this->get('/en/guide-and-tour-services')->assertSee('Luxury Private Journeys (Stoa Privé)');
+        $this->get('/vize-hizmetleri')->assertDontSee('hatayvize');
+        $this->get('/en/visa-services')->assertDontSee('hatayvize');
+        $this->get('/hakkimizda')->assertSee('Stoa Privé');
+        $this->get('/en/about-us')->assertSee('Stoa Rent a Car');
+    }
+
     public function test_panel_forms_open(): void
     {
         $user = \App\Models\User::first() ?? \App\Models\User::factory()->create();
