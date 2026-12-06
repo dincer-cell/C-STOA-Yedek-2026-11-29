@@ -62,7 +62,12 @@ class SiteTest extends TestCase
             ->assertSee('https://sdscyprus.com/tr/', false)
             ->assertSee('https://gotransfertr.com', false)
             ->assertDontSee('https://turunual.com', false)
-            ->assertDontSee('https://hatayvize.com', false);
+            ->assertDontSee('https://hatayvize.com', false)
+            ->assertSee('https://stoarentacar.com', false)
+            ->assertSee('https://stoaprive.com', false)
+            ->assertSee('media/brands/sds-cyprus-logo.svg', false)
+            ->assertSee('media/brands/stoa-prive-logo.png', false);
+        $this->get('/en/group-companies')->assertSee('Luxury Private Journeys')->assertSee('Car Rental');
         $this->get('/')->assertSee('SDS Cyprus')->assertDontSee('otelinial.com');
 
         Brand::where('name', 'GoTransfer TR')->update(['is_visible' => false]);
@@ -105,7 +110,8 @@ class SiteTest extends TestCase
         $before = Service::where('slug', 'kongre-hizmetleri')->first()->sections;
         $this->seed(\Database\Seeders\Guncelleme202612Seeder::class);
         $this->assertCount(count($before), Service::where('slug', 'kongre-hizmetleri')->first()->sections);
-        $this->assertSame(2, Brand::where('is_visible', true)->count());
+        $this->seed(\Database\Seeders\Guncelleme202612bSeeder::class);
+        $this->assertSame(4, Brand::where('is_visible', true)->count());
     }
 
     public function test_panel_forms_open(): void
